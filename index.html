@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeFlow | Connect Voluntary Blood Donors & Recipients</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="LifeFlow connects voluntary blood donors with patients in urgent need. Register as a donor or request blood in your area today.">
+  <meta name="keywords" content="blood donation, urgent blood request, blood donor compatibility, live blood requests, find blood donor">
+  
+  <!-- Google Fonts & FontAwesome -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              500: '#ef4444',
+              600: '#dc2626',
+              800: '#991b1b',
+              950: '#450a0a',
+            },
+            slate: {
+              950: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2 group">
+          <div class="w-10 h-10 rounded-full bg-brand-50 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+            <i class="fa-solid fa-heart-pulse text-brand-600 text-2xl animate-pulse"></i>
+          </div>
+          <span class="text-xl sm:text-2xl font-bold tracking-tight text-slate-950">
+            Life<span class="text-brand-600">Flow</span>
+          </span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+          <a href="#about" class="hover:text-brand-600 transition-colors">Why Donate</a>
+          <a href="#dashboard" class="hover:text-brand-600 transition-colors">Live Requests</a>
+          <a href="#portal" class="hover:text-brand-600 transition-colors">Action Portal</a>
+        </nav>
+
+        <!-- CTA & Actions -->
+        <div class="flex items-center space-x-4">
+          <a href="#portal" onclick="switchPortalTab('request')" class="hidden sm:inline-flex items-center px-4.5 py-2 border border-brand-200 text-sm font-semibold rounded-xl text-brand-600 bg-brand-50/50 hover:bg-brand-50 hover:border-brand-300 transition-colors">
+            Need Blood?
+          </a>
+          <a href="#portal" onclick="switchPortalTab('donor')" class="inline-flex items-center justify-center px-4.5 py-2.5 bg-brand-600 text-sm font-semibold text-white rounded-xl hover:bg-brand-700 active:scale-95 transition-all shadow-md shadow-brand-200">
+            Become a Donor
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-red-50/20 to-slate-50 pt-8 pb-16 sm:pb-24">
+    <!-- Abstract Graphic elements -->
+    <div class="absolute inset-0 z-0 pointer-events-none opacity-20">
+      <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-200 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-10 w-72 h-72 bg-rose-200 rounded-full blur-2xl"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text content -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-semibold bg-brand-100 text-brand-800 tracking-wide uppercase">
+            <i class="fa-solid fa-droplet mr-1.5 text-brand-600"></i> Localized Blood Network
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-950 leading-tight">
+            Every drop counts, <br class="hidden sm:inline">
+            every <span class="text-brand-600 relative inline-block">
+              second matters.
+              <span class="absolute bottom-1 left-0 w-full h-1.5 bg-brand-100 -z-10 rounded"></span>
+            </span>
+          </h1>
+          <p class="text-lg text-slate-600 max-w-xl mx-auto lg:mx-0">
+            Connect directly with voluntary blood donors in your city. Register to save lives or request blood for medical emergencies with zero brokerage and instant matching.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 pt-2">
+            <a href="#dashboard" class="inline-flex items-center justify-center px-6 py-3.5 bg-brand-600 text-base font-semibold text-white rounded-2xl hover:bg-brand-700 active:scale-95 transition-all shadow-lg shadow-brand-200">
+              <i class="fa-solid fa-magnifying-glass mr-2"></i> Find a Donor
+            </a>
+            <a href="#portal" onclick="switchPortalTab('donor')" class="inline-flex items-center justify-center px-6 py-3.5 bg-white text-base font-semibold text-slate-700 border border-slate-200 rounded-2xl hover:bg-slate-50 active:scale-95 transition-all">
+              <i class="fa-solid fa-hand-holding-heart mr-2 text-brand-600"></i> Become a Donor
+            </a>
+          </div>
+        </div>
+        
+        <!-- Interactive Hero Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 hover:shadow-2xl transition-all duration-300 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-brand-50 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+            
+            <div class="flex items-center space-x-3 mb-6">
+              <span class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600">
+                <i class="fa-solid fa-shield-heart text-2xl"></i>
+              </span>
+              <div>
+                <h3 class="font-bold text-lg text-slate-900">Immediate Request Assist</h3>
+                <p class="text-xs text-slate-500">Live matching algorithm active</p>
+              </div>
+            </div>
+            
+            <div class="space-y-4">
+              <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-slate-500 font-medium">LATEST ACTIVE REQUEST</p>
+                  <p class="font-bold text-slate-800 text-sm mt-0.5" id="hero-latest-location">Apollo Hospital, Chennai</p>
+                </div>
+                <span class="px-2.5 py-1 text-xs font-bold bg-brand-100 text-brand-700 rounded-lg" id="hero-latest-blood">O- Negative</span>
+              </div>
+              
+              <div class="p-4 bg-emerald-50/50 rounded-2xl border border-emerald-100/50 flex items-center justify-between">
+                <div>
+                  <p class="text-xs text-emerald-700 font-medium">DONOR COMPATIBILITY MATCH</p>
+                  <p class="font-semibold text-slate-700 text-xs mt-0.5">Compatible with 8 major types</p>
+                </div>
+                <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+              </div>
+              
+              <a href="#portal" onclick="switchPortalTab('request')" class="w-full inline-flex items-center justify-center py-3 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 active:scale-95 transition-all">
+                Submit An Urgent Request
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Stats Banner -->
+  <section class="bg-white border-y border-slate-100 py-8 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="stat-card p-4 rounded-2xl">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="stat-donors">1,240</p>
+          <p class="text-sm font-semibold text-slate-500 mt-1.5 flex items-center justify-center">
+            <i class="fa-solid fa-users text-brand-600 mr-1.5"></i> Active Donors
+          </p>
+        </div>
+        <div class="stat-card p-4 rounded-2xl">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="stat-lives">452</p>
+          <p class="text-sm font-semibold text-slate-500 mt-1.5 flex items-center justify-center">
+            <i class="fa-solid fa-kit-medical text-brand-600 mr-1.5"></i> Lives Saved
+          </p>
+        </div>
+        <div class="stat-card p-4 rounded-2xl">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="stat-requests">89</p>
+          <p class="text-sm font-semibold text-slate-500 mt-1.5 flex items-center justify-center">
+            <i class="fa-solid fa-house-medical-flag text-brand-600 mr-1.5"></i> Active Requests
+          </p>
+        </div>
+        <div class="stat-card p-4 rounded-2xl">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900" id="stat-time">14m</p>
+          <p class="text-sm font-semibold text-slate-500 mt-1.5 flex items-center justify-center">
+            <i class="fa-solid fa-clock-rotate-left text-brand-600 mr-1.5"></i> Average Match Time
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Blood Donation Matters -->
+  <section id="about" class="py-16 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight">
+          Why Blood Donation Matters
+        </h2>
+        <div class="w-16 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+        <p class="text-slate-600 mt-4 text-base sm:text-lg">
+          Blood cannot be manufactured synthetically. It can only come from generous voluntary donors like you.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 hover-lift relative overflow-hidden group">
+          <span class="w-14 h-14 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+            <i class="fa-solid fa-hand-holding-droplet text-2xl"></i>
+          </span>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">1 Donation = 3 Lives Saved</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            A single whole blood donation can be separated into red cells, plasma, and platelets, supporting multiple patients recovering from surgery, cancer treatments, or trauma.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 hover-lift relative overflow-hidden group">
+          <span class="w-14 h-14 rounded-2xl bg-rose-50 flex items-center justify-center text-brand-600 mb-6 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
+            <i class="fa-solid fa-heart-pulse text-2xl"></i>
+          </span>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">Health Perks for Donors</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Regular donation helps maintain healthy iron levels in your body, triggers new blood cell generation, and offers a mini health check (pulse, blood pressure, and hemoglobin tests).
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl p-8 border border-slate-100 hover-lift relative overflow-hidden group">
+          <span class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-300">
+            <i class="fa-solid fa-clock text-2xl"></i>
+          </span>
+          <h3 class="text-xl font-bold text-slate-950 mb-3">Emergency Response Network</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            By registering, you become part of an on-demand medical standby team in your town or neighborhood. When emergency strikes, every second counts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Request Dashboard & Matching Grid -->
+  <section id="dashboard" class="py-16 sm:py-24 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-brand-50 text-brand-700 mb-2 uppercase">
+            <span class="w-2 h-2 rounded-full bg-brand-600 mr-1.5 animate-ping"></span> Live Feed
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-950 tracking-tight">
+            Urgent Blood Requests Feed
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Below are real-time blood shortages flagged by local hospitals. Click "View Matches & Contact" to assist.
+          </p>
+        </div>
+
+        <!-- Dashboard Filtering -->
+        <div class="flex flex-wrap gap-3 items-center">
+          <div class="relative min-w-[140px]">
+            <select id="filter-blood-group" onchange="filterRequests()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600 appearance-none cursor-pointer">
+              <option value="">All Blood Types</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-500">
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </div>
+          </div>
+          
+          <div class="relative">
+            <input type="text" id="filter-location" oninput="filterRequests()" placeholder="Search City/Hospital..." class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 pl-10 text-sm font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:border-brand-600 focus:ring-1 focus:ring-brand-600">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+              <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feed Container -->
+      <div id="requests-feed" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Dynamic Cards Rendered by JS -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 border border-dashed border-slate-200 rounded-2xl">
+        <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto text-slate-400 mb-4">
+          <i class="fa-solid fa-ban text-2xl"></i>
+        </div>
+        <p class="text-slate-800 font-semibold text-lg">No matching requests found</p>
+        <p class="text-slate-500 text-sm mt-1">Try resetting the filter criteria or register a new request.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
+          Reset Filters
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Forms Section: Action Portal -->
+  <section id="portal" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-slate-950 tracking-tight">Action Portal</h2>
+        <p class="text-slate-500 mt-2 text-sm">Select whether you are here to donate blood or search for compatibility matching.</p>
+        
+        <!-- Toggle Tabs -->
+        <div class="inline-flex p-1 bg-slate-200/60 rounded-2xl mt-6">
+          <button id="tab-btn-donor" onclick="switchPortalTab('donor')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all text-brand-800 bg-white shadow-sm">
+            <i class="fa-solid fa-heart mr-2 text-brand-600"></i> Become a Donor
+          </button>
+          <button id="tab-btn-request" onclick="switchPortalTab('request')" class="px-6 py-2.5 rounded-xl text-sm font-bold transition-all text-slate-600 hover:text-slate-800">
+            <i class="fa-solid fa-circle-exclamation mr-2 text-brand-500"></i> Request Blood
+          </button>
+        </div>
+      </div>
+
+      <!-- PORTAL WINDOW -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-100 transition-all duration-300">
+        
+        <!-- FORM 1: Become a Donor -->
+        <div id="portal-donor-form" class="space-y-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Volunteer Donor Registration</h3>
+            <p class="text-sm text-slate-500 mt-1">Submit your details to add yourself to our active list of neighborhood lifesavers.</p>
+          </div>
+
+          <form id="donor-form" onsubmit="handleDonorRegistration(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Full Name</label>
+                <div class="relative">
+                  <input type="text" id="donor-name" required placeholder="John Doe" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-user text-xs"></i>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <label for="donor-blood" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Blood Group</label>
+                <div class="relative">
+                  <select id="donor-blood" required class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white appearance-none cursor-pointer">
+                    <option value="" disabled selected>Select blood type</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-droplet text-xs"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-phone" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Contact Number</label>
+                <div class="relative">
+                  <input type="tel" id="donor-phone" required placeholder="9876543210" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="donor-location" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">City / Location</label>
+                <div class="relative">
+                  <input type="text" id="donor-location" required placeholder="Chennai, TN" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-location-dot text-xs"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="donor-dob" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Date of Birth (Must be >= 18)</label>
+                <div class="relative">
+                  <input type="date" id="donor-dob" required class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white text-slate-700">
+                </div>
+              </div>
+
+              <div>
+                <label for="donor-last-date" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Last Donation Date (If any)</label>
+                <div class="relative">
+                  <input type="date" id="donor-last-date" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white text-slate-700">
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start pt-2">
+              <div class="flex items-center h-5">
+                <input id="donor-terms" type="checkbox" required class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 cursor-pointer">
+              </div>
+              <label for="donor-terms" class="ml-3 text-xs text-slate-500 leading-normal cursor-pointer select-none">
+                I verify that the above information is accurate. I agree to receive urgent notification calls/messages from patients matching my blood profile in my local region.
+              </label>
+            </div>
+
+            <button type="submit" class="w-full mt-4 inline-flex items-center justify-center px-6 py-3.5 bg-brand-600 text-white font-bold rounded-2xl hover:bg-brand-700 active:scale-98 transition-all shadow-md shadow-brand-100">
+              <i class="fa-solid fa-check-double mr-2"></i> Register as Voluntary Donor
+            </button>
+          </form>
+        </div>
+
+        <!-- FORM 2: Urgent Blood Request -->
+        <div id="portal-request-form" class="hidden space-y-6">
+          <div>
+            <h3 class="text-xl font-bold text-slate-900">Urgent Blood Request Form</h3>
+            <p class="text-sm text-slate-500 mt-1">Submit your recipient profile. Our matching network will display your need immediately on our feed and highlight compatible donors.</p>
+          </div>
+
+          <form id="request-form" onsubmit="handleRequestSubmission(event)" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="patient-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Patient Full Name</label>
+                <div class="relative">
+                  <input type="text" id="patient-name" required placeholder="Robert Chen" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-user-injured text-xs"></i>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <label for="patient-blood" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Required Blood Group</label>
+                <div class="relative">
+                  <select id="patient-blood" required class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white appearance-none cursor-pointer">
+                    <option value="" disabled selected>Select required type</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-droplet text-xs"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="patient-hospital" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Hospital Name & City</label>
+                <div class="relative">
+                  <input type="text" id="patient-hospital" required placeholder="General Hospital, Adyar, Chennai" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-hospital text-xs"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="patient-units" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Units Required (Whole Blood / Platelets)</label>
+                <div class="relative">
+                  <input type="number" id="patient-units" required min="1" max="100" placeholder="2" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-cubes text-xs"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="patient-urgency" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Urgency Level</label>
+                <div class="relative">
+                  <select id="patient-urgency" required class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white appearance-none cursor-pointer">
+                    <option value="Immediate">Immediate (Within 2 Hours)</option>
+                    <option value="Within 24 hours" selected>Within 24 Hours</option>
+                    <option value="Within 3 days">Within 3 Days</option>
+                  </select>
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-triangle-exclamation text-xs"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label for="patient-phone" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Contact Number</label>
+                <div class="relative">
+                  <input type="tel" id="patient-phone" required placeholder="9876543210" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" class="custom-input w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:bg-white">
+                  <div class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 pointer-events-none">
+                    <i class="fa-solid fa-phone text-xs"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full mt-4 inline-flex items-center justify-center px-6 py-3.5 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 active:scale-98 transition-all shadow-md">
+              <i class="fa-solid fa-paper-plane mr-2 text-brand-500"></i> Broadcast Urgent Request
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs Section -->
+  <section class="py-16 sm:py-24 bg-white border-t border-slate-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-slate-950 tracking-tight">Frequently Asked Questions</h2>
+        <div class="w-12 h-1 bg-brand-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+      
+      <div class="space-y-6">
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+          <h3 class="font-bold text-slate-900 flex items-center"><i class="fa-solid fa-circle-question text-brand-600 mr-2"></i> Who is eligible to donate blood?</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">
+            In general, anyone who is between 18 and 65 years old, weighs at least 50kg, and is in good health condition can register. You should not have donated whole blood in the last 56 days (or 3 months in certain guidelines).
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+          <h3 class="font-bold text-slate-900 flex items-center"><i class="fa-solid fa-circle-question text-brand-600 mr-2"></i> What are the blood compatibility matching rules?</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6 font-medium">
+            Standard Red Blood Cell compatibility matches apply. O Negative donors are universal donors and can give blood to anyone. AB Positive patients are universal recipients and can receive blood from all blood types.
+          </p>
+        </div>
+
+        <div class="p-6 bg-slate-50 rounded-2xl border border-slate-100">
+          <h3 class="font-bold text-slate-900 flex items-center"><i class="fa-solid fa-circle-question text-brand-600 mr-2"></i> How does the platform matching feed work?</h3>
+          <p class="text-slate-600 text-sm mt-3 leading-relaxed pl-6">
+            When a patient creates a request, our database instantly searches our registered volunteer profiles. Clicking the "View Matches" button lists all eligible donor matches based on red-cell compatibility filters and provides action channels to contact them.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <!-- Logo -->
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 rounded-full bg-brand-950 flex items-center justify-center border border-brand-800">
+            <i class="fa-solid fa-heart-pulse text-brand-500 text-lg"></i>
+          </div>
+          <span class="text-lg font-bold tracking-tight text-white">
+            Life<span class="text-brand-500">Flow</span>
+          </span>
+        </div>
+        
+        <p class="text-xs text-slate-500 text-center md:text-left">
+          &copy; 2026 LifeFlow Blood Network. Built for emergency response assistance.
+        </p>
+
+        <div class="flex space-x-4 text-xs">
+          <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+          <span>&middot;</span>
+          <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
+          <span>&middot;</span>
+          <a href="#" class="hover:text-white transition-colors">Medical Disclaimer</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DONOR MATCHING MODAL -->
+  <div id="matching-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm hidden modal-overlay">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden modal-content scale-95 opacity-0">
+      
+      <!-- Modal Header -->
+      <div class="p-6 bg-slate-950 text-white flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <span class="px-3 py-1.5 bg-brand-600 text-white text-sm font-extrabold rounded-xl" id="modal-blood-badge">O+</span>
+          <div>
+            <h3 class="font-bold text-lg leading-snug">Compatible Donors Match</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Matching criteria based on medical red-cell rules</p>
+          </div>
+        </div>
+        <button onclick="closeMatchingModal()" class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-colors">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-6">
+        
+        <!-- Recipient Info Panel -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-xs text-brand-800 font-bold uppercase tracking-wider">Patient Requester</p>
+            <h4 class="font-bold text-slate-900 text-lg mt-0.5" id="modal-patient-name">Robert Chen</h4>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-slate-600 text-xs mt-1.5">
+              <span><i class="fa-solid fa-hospital text-brand-600 mr-1"></i> <span id="modal-hospital-name">General Hospital</span></span>
+              <span><i class="fa-solid fa-cubes text-brand-600 mr-1"></i> <span id="modal-units-needed">2 Units</span></span>
+            </div>
+          </div>
+          <div class="sm:text-right">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800" id="modal-urgency-badge">
+              <i class="fa-solid fa-triangle-exclamation mr-1 text-amber-600"></i> Immediate
+            </span>
+            <p class="text-xs text-slate-500 mt-2">Contact: <a href="" id="modal-patient-phone" class="font-semibold text-slate-800 hover:text-brand-600 underline"></a></p>
+          </div>
+        </div>
+
+        <!-- Compatible Match Explanation -->
+        <div>
+          <h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Eligible Compatibility Pool</h5>
+          <p class="text-xs text-slate-500 bg-slate-50 border border-slate-100 p-3 rounded-xl leading-relaxed">
+            <i class="fa-solid fa-circle-info text-brand-500 mr-1"></i> A patient with blood group <strong class="text-slate-800" id="modal-compat-recipient">AB-</strong> can receive red blood cells from: <span class="font-semibold text-slate-800" id="modal-compat-donors-list">AB-, A-, B-, O-</span>.
+          </p>
+        </div>
+
+        <!-- Match List -->
+        <div>
+          <h5 class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">Available Matches Near Patient (<span id="matches-count">0</span>)</h5>
+          
+          <div class="max-h-[220px] overflow-y-auto pr-1 space-y-3" id="modal-matches-list">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button onclick="closeMatchingModal()" class="px-4 py-2.5 bg-white border border-slate-200 text-slate-600 text-sm font-semibold rounded-xl hover:bg-slate-50 transition-colors">
+          Close Window
+        </button>
+        <button onclick="simulateBroadcastAlert()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl active:scale-95 transition-all shadow-md shadow-brand-100">
+          <i class="fa-solid fa-bullhorn mr-1.5"></i> Broadcast Alert to Matches
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FLOATING NOTIFICATIONS CONTAINER -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col space-y-3 pointer-events-none max-w-sm w-full">
+    <!-- Rendered by JS -->
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
